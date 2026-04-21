@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gather × Hyve Solutions | AI Research Results Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --mars-blue: #003DA5;
+  --mars-red: #C8102E;
+  --teal: #0ABAB5;
+  --deep: #0A1E33;
+  --gold: #F5A623;
+  --coral: #FF6B6B;
+  --violet: #7C5CFC;
+  --surface: #F4F5F7;
+  --card: #FFFFFF;
+  --text: #0F1A2A;
+  --text2: #556377;
+  --border: rgba(15,26,42,0.07);
+  --sh: 0 1px 3px rgba(0,0,0,0.04), 0 4px 24px rgba(0,0,0,0.06);
+  --sh-hover: 0 4px 32px rgba(0,0,0,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--card);-webkit-font-smoothing:antialiased;}
+
+/* ═══ HERO ═══ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;
+  background:var(--deep);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 55% 55% at 75% 25%, rgba(200,16,46,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 50% at 25% 75%, rgba(10,186,181,0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 30% 30% at 50% 50%, rgba(124,92,252,0.06) 0%, transparent 50%);
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 60% 60% at 50% 50%, black 10%, transparent 80%);
+}
+.hero-inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:140px 48px 100px;width:100%;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.07);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.1);border-radius:100px;
+  padding:7px 18px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.8);
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:28px;
+  animation:fadeUp .7s ease both;
+}
+.hero-badge .dot{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.5);}}
+.hero h1{
+  font-family:'Fraunces',serif;font-size:clamp(38px,5.2vw,68px);font-weight:700;
+  line-height:1.08;color:#fff;max-width:800px;margin-bottom:20px;
+  animation:fadeUp .7s ease .1s both;
+}
+.hero h1 em{font-style:italic;color:var(--teal);}
+.hero-sub{font-size:18px;line-height:1.65;color:rgba(255,255,255,0.6);max-width:540px;margin-bottom:44px;animation:fadeUp .7s ease .2s both;}
+.hero-stats{display:flex;gap:44px;animation:fadeUp .7s ease .3s both;}
+.hero-stat .num{font-family:'Fraunces',serif;font-size:34px;font-weight:700;color:#fff;}
+.hero-stat .lbl{font-size:12px;color:rgba(255,255,255,0.45);margin-top:3px;letter-spacing:.3px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* ═══ SECTIONS ═══ */
+section{padding:88px 48px;}
+.container{max-width:1200px;margin:0 auto;}
+.s-label{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;}
+.s-title{font-family:'Fraunces',serif;font-size:clamp(26px,3.2vw,40px);font-weight:700;line-height:1.15;margin-bottom:12px;}
+.s-desc{font-size:16px;line-height:1.65;color:var(--text2);max-width:600px;margin-bottom:48px;}
+
+/* ═══ STUDY SECTIONS ═══ */
+.study-section{border-bottom:1px solid var(--border);}
+.study-section:nth-child(odd){background:var(--surface);}
+.study-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:36px;}
+.study-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.study-header h2{font-family:'Fraunces',serif;font-size:28px;font-weight:700;line-height:1.2;}
+.study-header .study-tag{font-size:12px;font-weight:600;color:var(--teal);letter-spacing:.5px;margin-top:4px;}
+.study-intro{font-size:15px;line-height:1.7;color:var(--text2);max-width:700px;margin-bottom:40px;}
+
+/* ═══ DATA CARDS & GRIDS ═══ */
+.data-grid{display:grid;gap:24px;}
+.data-grid.g2{grid-template-columns:1fr 1fr;}
+.data-grid.g3{grid-template-columns:1fr 1fr 1fr;}
+.data-grid.g4{grid-template-columns:1fr 1fr 1fr 1fr;}
+
+.card{
+  background:var(--card);border-radius:16px;padding:28px 24px;
+  border:1px solid var(--border);transition:transform .3s, box-shadow .3s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--sh-hover);}
+.card-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text2);opacity:.6;margin-bottom:12px;}
+.card h4{font-size:15px;font-weight:600;margin-bottom:4px;}
+
+/* chart containers */
+.chart-wrap{position:relative;width:100%;aspect-ratio:16/10;}
+.chart-wrap canvas{width:100%!important;height:100%!important;}
+.chart-wrap-sq{position:relative;width:100%;aspect-ratio:1/1;}
+.chart-wrap-sq canvas{width:100%!important;height:100%!important;}
+
+/* KPI row */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px;}
+.kpi{background:var(--card);border-radius:12px;padding:20px;border:1px solid var(--border);text-align:center;}
+.kpi .val{font-family:'Fraunces',serif;font-size:28px;font-weight:700;}
+.kpi .lbl{font-size:11px;color:var(--text2);margin-top:2px;letter-spacing:.3px;}
+
+/* Verbatim quotes */
+.verbatim-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px;}
+.verbatim{
+  background:var(--card);border-radius:12px;padding:20px 22px;
+  border-left:3px solid var(--teal);border-top:1px solid var(--border);
+  border-right:1px solid var(--border);border-bottom:1px solid var(--border);
+  font-size:14px;line-height:1.6;color:var(--text);font-style:italic;
+}
+.verbatim .v-meta{font-style:normal;font-size:11px;color:var(--text2);margin-top:8px;font-weight:600;}
+
+/* Perceptual map */
+.perceptual-map{
+  position:relative;width:100%;aspect-ratio:1.4/1;
+  background:var(--card);border-radius:16px;border:1px solid var(--border);
+  overflow:hidden;
+}
+.pm-axis-x,.pm-axis-y{position:absolute;background:var(--border);}
+.pm-axis-x{width:80%;height:1px;top:50%;left:10%;}
+.pm-axis-y{width:1px;height:80%;top:10%;left:50%;}
+.pm-label{position:absolute;font-size:10px;font-weight:600;color:var(--text2);letter-spacing:1px;text-transform:uppercase;}
+.pm-label.top{top:6%;left:50%;transform:translateX(-50%);}
+.pm-label.bottom{bottom:6%;left:50%;transform:translateX(-50%);}
+.pm-label.left{left:4%;top:50%;transform:translateY(-50%) rotate(-90deg);}
+.pm-label.right{right:4%;top:50%;transform:translateY(-50%) rotate(90deg);}
+.pm-dot{
+  position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;color:#fff;cursor:default;
+  transition:transform .3s;
+}
+.pm-dot:hover{transform:scale(1.15);}
+.pm-dot-label{
+  position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);
+  white-space:nowrap;font-size:10px;font-weight:600;color:var(--text);
+}
+
+/* Occasion heatmap */
+.heatmap-table{width:100%;border-collapse:separate;border-spacing:3px;margin-top:16px;}
+.heatmap-table th{font-size:10px;font-weight:600;color:var(--text2);letter-spacing:.5px;text-transform:uppercase;padding:8px 6px;text-align:center;}
+.heatmap-table th:first-child{text-align:left;}
+.heatmap-table td{text-align:center;padding:10px 6px;border-radius:8px;font-size:12px;font-weight:600;color:#fff;min-width:60px;}
+.heatmap-table td:first-child{text-align:left;color:var(--text);font-weight:500;background:transparent!important;font-size:13px;}
+
+/* Bar list */
+.bar-list{display:flex;flex-direction:column;gap:12px;margin-top:8px;}
+.bar-item{display:flex;align-items:center;gap:12px;}
+.bar-item .bar-label{font-size:13px;font-weight:500;width:140px;flex-shrink:0;text-align:right;}
+.bar-track{flex:1;height:24px;background:var(--surface);border-radius:6px;overflow:hidden;position:relative;}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:700;color:#fff;transition:width 1s ease;}
+
+/* Segment tags */
+.seg-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.seg-tag{font-size:11px;font-weight:600;padding:5px 14px;border-radius:100px;background:rgba(10,186,181,0.08);color:var(--teal);border:1px solid rgba(10,186,181,0.15);}
+
+/* ═══ ADVANTAGE ═══ */
+.adv-section{background:var(--deep);color:#fff;position:relative;overflow:hidden;}
+.adv-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 50% at 80% 50%, rgba(10,186,181,0.06) 0%, transparent 70%);}
+.adv-section .s-title{color:#fff;}
+.adv-section .s-desc{color:rgba(255,255,255,0.55);}
+.adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;position:relative;}
+.adv-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:28px 24px;backdrop-filter:blur(8px);transition:background .3s,border-color .3s;}
+.adv-card:hover{background:rgba(255,255,255,0.07);border-color:rgba(10,186,181,0.25);}
+.adv-card .adv-n{font-family:'Fraunces',serif;font-size:28px;font-weight:700;color:var(--teal);margin-bottom:10px;}
+.adv-card h4{font-size:15px;font-weight:600;margin-bottom:6px;}
+.adv-card p{font-size:13px;line-height:1.6;color:rgba(255,255,255,0.5);}
+
+/* ═══ CTA ═══ */
+.cta{text-align:center;padding:88px 48px;background:var(--surface);}
+.cta .s-title{max-width:550px;margin:0 auto 12px;}
+.cta .s-desc{max-width:440px;margin:0 auto 36px;}
+.cta-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--mars-blue),var(--teal));
+  color:#fff;font-size:15px;font-weight:600;padding:14px 32px;
+  border-radius:100px;text-decoration:none;border:none;cursor:pointer;
+  font-family:inherit;transition:transform .3s,box-shadow .3s;
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,61,165,0.25);}
+.cta-btn svg{width:16px;height:16px;}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:900px){
+  section{padding:64px 20px;}
+  .hero-inner{padding:100px 20px 60px;}
+  .data-grid.g2,.data-grid.g3,.data-grid.g4{grid-template-columns:1fr;}
+  .kpi-row{grid-template-columns:1fr 1fr;}
+  .verbatim-grid{grid-template-columns:1fr;}
+  .adv-grid{grid-template-columns:1fr;}
+  .hero-stats{flex-wrap:wrap;gap:28px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="dot"></span> Hyve Solutions Product Marketing · Research Preview</div>
+    <h1>What <em>real results</em> look like from Gather</h1>
+    <p class="hero-sub">These are synthetic results generated to preview the kind of insight, depth, and deliverables Gather produces for infrastructure decision-makers — from hyperscaler procurement teams to enterprise IT architects evaluating AI-ready rack-scale systems.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">5 studies</div><div class="lbl">Scoped for Hyve Solutions</div></div>
+      <div class="hero-stat"><div class="num">n=300–500</div><div class="lbl">Per study</div></div>
+      <div class="hero-stat"><div class="num">7 days</div><div class="lbl">Kick-off to delivery</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 1: CONCEPT TESTING — AI INFRASTRUCTURE MESSAGING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(0,61,165,0.08);">🧪</div>
+      <div>
+        <h2>AI Infrastructure Messaging & Positioning Test</h2>
+        <div class="study-tag">Value Proposition Validation · n=347 · 4 Messaging Concepts Tested</div>
+      </div>
+    </div>
+    <p class="study-intro">Four positioning concepts for Hyve's AI Infrastructure Platforms were evaluated with data center architects, IT procurement leads, and infrastructure VPs. Each respondent engaged in an adaptive dialogue probing initial reactions, differentiation clarity against Dell, HPE, and Supermicro, and willingness to shortlist. Concepts ranged from "speed to deployment" to "total cost of ownership" to "co-engineering partnership" to "supply chain transparency."</p>
+
+    <!-- KPIs -->
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">76%</div><div class="lbl">Top Concept Appeal</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">4.3/5</div><div class="lbl">Avg. Shortlist Intent</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">59%</div><div class="lbl">Clear vs. Competitors</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">3,214</div><div class="lbl">Verbatim Responses</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Messaging Concept Scorecard</div>
+        <div class="chart-wrap"><canvas id="c1_concept"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Shortlist Intent Distribution by Concept</div>
+        <div class="chart-wrap"><canvas id="c1_intent"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Barrier Analysis -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Top Barriers to Vendor Consideration (% of Respondents Citing)</div>
+      <div class="bar-list">
+        <div class="bar-item"><span class="bar-label">Brand awareness</span><div class="bar-track"><div class="bar-fill" style="width:53%;background:var(--mars-red);">53%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Service & support scale</span><div class="bar-track"><div class="bar-fill" style="width:41%;background:var(--coral);">41%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Switching cost fear</span><div class="bar-track"><div class="bar-fill" style="width:36%;background:var(--gold);">36%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Unclear pricing model</span><div class="bar-track"><div class="bar-fill" style="width:29%;background:var(--teal);">29%</div></div></div>
+        <div class="bar-item"><span class="bar-label">Limited case studies</span><div class="bar-track"><div class="bar-fill" style="width:23%;background:var(--violet);">23%</div></div></div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"The 'co-engineering partnership' angle really resonates. When I'm deploying 400 GPU nodes, I need a vendor who's in the trench with me, not handing me a PDF and walking away."<div class="v-meta">— VP Infrastructure, Hyperscaler, Concept C</div></div>
+      <div class="verbatim">"Speed to deployment is table stakes — everyone claims that. What actually matters to me is whether Hyve can customize the rack layout, cooling, and firmware stack for our specific workload."<div class="v-meta">— Data Center Architect, Enterprise AI, Concept A</div></div>
+      <div class="verbatim">"I've never heard of Hyve. But if TD SYNNEX is behind them and they're building for the hyperscalers I admire, that changes my risk calculus significantly."<div class="v-meta">— IT Director, Mid-Enterprise, Concept D</div></div>
+      <div class="verbatim">"Supply chain transparency is what keeps me up at night post-COVID. If Hyve can actually prove single-source traceability on GPU allocations, that's a $10M conversation."<div class="v-meta">— Procurement Lead, Fortune 500, Concept D</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 2: BRAND SENTIMENT & COMPETITIVE TRACKING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(200,16,46,0.08);">💬</div>
+      <div>
+        <h2>Brand Perception & Competitive Positioning</h2>
+        <div class="study-tag">Infrastructure Vendor Perception Study · n=489 · 8 Vendors Tracked</div>
+      </div>
+    </div>
+    <p class="study-intro">Infrastructure buyers described their vendor relationships through projective exercises, word association, and competitive trade-off scenarios across Hyve Solutions, Dell Technologies, HPE, Supermicro, Lenovo, Wiwynn, Quanta Cloud Technology (QCT), and NVIDIA DGX. Sentiment was scored at the response level and mapped against purchase decision factors.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--teal);">+31</div><div class="lbl">Hyve Net Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">+52</div><div class="lbl">Dell Net Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">+44</div><div class="lbl">Supermicro Net Sentiment</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">2.8×</div><div class="lbl">Richer vs. Survey Data</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Perceptual Map — Infrastructure Vendor Landscape</div>
+        <div class="perceptual-map" id="percMap">
+          <div class="pm-axis-x"></div>
+          <div class="pm-axis-y"></div>
+          <div class="pm-label top">Premium / Enterprise</div>
+          <div class="pm-label bottom">Value / Commodity</div>
+          <div class="pm-label left">Standardized</div>
+          <div class="pm-label right">Customizable</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Vendor Attribute Perception — Radar</div>
+        <div class="chart-wrap"><canvas id="c2_radar"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Brand Sentiment Trend — Quarterly Index (Q1 2025 = 100)</div>
+      <div class="chart-wrap"><canvas id="c2_trend"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"Dell is the safe choice. Nobody gets fired for buying Dell. But when I need a custom GPU rack deployed in 6 weeks, Dell's lead time is 16 weeks and they won't budge."<div class="v-meta">— Infrastructure VP, Cloud Provider, Competitive Trade-off</div></div>
+      <div class="verbatim">"Hyve feels like a best-kept secret. The hyperscalers use them for a reason, but for enterprise buyers, there's almost no air cover. I had to Google them."<div class="v-meta">— IT Director, Financial Services, Spontaneous Association</div></div>
+      <div class="verbatim">"Supermicro's got the performance story nailed but after the accounting issues, I have trust questions. Hyve's TD SYNNEX backing is actually a differentiator for us."<div class="v-meta">— Procurement Director, Healthcare IT, Brand Personification</div></div>
+      <div class="verbatim">"If Hyve were a person, they'd be the brilliant engineer you meet at a conference who nobody's heard of yet. Incredibly capable, terrible at self-promotion."<div class="v-meta">— Data Center Architect, SaaS Company, Projective Exercise</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 3: PROCUREMENT OCCASION & DECISION MAPPING
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(245,166,35,0.08);">🗺️</div>
+      <div>
+        <h2>Procurement Trigger & Decision Journey Mapping</h2>
+        <div class="study-tag">Demand Space Discovery · n=412 · 1,183 Purchase Moments Captured</div>
+      </div>
+    </div>
+    <p class="study-intro">Respondents walked through their most recent infrastructure purchase decisions in dialogue form. Our AI moderator probed on triggering events, evaluation criteria at each stage, vendor shortlisting behavior, and post-deployment satisfaction — surfacing 12 distinct procurement demand spaces, including 3 emergent triggers tied to AI workload urgency.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--gold);">12</div><div class="lbl">Procurement Triggers ID'd</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">3 new</div><div class="lbl">AI-Driven Triggers</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-blue);">4.7</div><div class="lbl">Avg. Vendors Evaluated</div></div>
+      <div class="kpi"><div class="val" style="color:var(--coral);">1,183</div><div class="lbl">Decision Moments Mapped</div></div>
+    </div>
+
+    <!-- Heatmap -->
+    <div class="card">
+      <div class="card-label">Procurement Urgency Heatmap — Trigger Type × Buyer Segment</div>
+      <table class="heatmap-table" id="heatmap"></table>
+    </div>
+
+    <div class="data-grid g2" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-label">Top Procurement Triggers by Frequency</div>
+        <div class="chart-wrap"><canvas id="c3_triggers"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Whitespace Opportunities for Hyve</div>
+        <div style="margin-top:8px;">
+          <div style="background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.2);border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--gold);margin-bottom:4px;">🔥 "Emergency AI Capacity"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">CEO/board mandates to stand up AI infrastructure in &lt;90 days. Buyers will pay 15–20% premium for guaranteed GPU allocation + pre-integrated racks. Dell/HPE can't hit the timeline. <strong>Est. $280M addressable segment.</strong></p>
+          </div>
+          <div style="background:rgba(10,186,181,0.06);border:1px solid rgba(10,186,181,0.15);border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--teal);margin-bottom:4px;">⚡ "Liquid Cooling Transition"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">67% of buyers planning liquid cooling adoption in next 18 months but paralyzed by integration complexity. Hyve's rack integration + liquid cooling expertise is uniquely positioned but under-marketed. <strong>Est. $190M incremental.</strong></p>
+          </div>
+          <div style="background:rgba(124,92,252,0.06);border:1px solid rgba(124,92,252,0.15);border-radius:12px;padding:16px 18px;">
+            <h4 style="font-size:14px;font-weight:700;color:var(--violet);margin-bottom:4px;">🏗️ "Modular Edge Buildout"</h4>
+            <p style="font-size:13px;line-height:1.55;color:var(--text2);">Telco and edge deployments requiring pre-racked, pre-tested systems shipped to 50+ sites simultaneously. No incumbent owns this space cleanly. Hyve's modular approach + on-site H.U.G.S. program maps directly. <strong>Est. $145M opportunity.</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"Our CEO came back from Davos and said 'we need an AI strategy by Q3.' That was a Tuesday. By Friday I was calling every server vendor who could promise NVIDIA H100s in 60 days."<div class="v-meta">— VP Infrastructure, Retail Fortune 500, Emergency AI Trigger</div></div>
+      <div class="verbatim">"We evaluated 6 vendors for our liquid-cooled GPU cluster. Dell wanted a 22-week lead time. Supermicro couldn't guarantee the CDU integration. Honestly, nobody made it easy."<div class="v-meta">— Data Center Architect, Financial Services, Liquid Cooling Trigger</div></div>
+      <div class="verbatim">"The hardest part of edge deployment isn't the hardware — it's ensuring 47 remote sites each get identical, pre-tested racks with no on-site engineering needed. That's a logistics problem disguised as a tech problem."<div class="v-meta">— Director Network Infra, Telco, Edge Buildout</div></div>
+      <div class="verbatim">"I wish there was one vendor who could handle the design, the rack integration, the cooling, AND the supply chain for GPU allocation. Right now I'm stitching together 3 vendors and praying."<div class="v-meta">— IT Procurement, Healthcare System, Multi-trigger</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 4: NEXT-GEN IT DECISION-MAKER STUDY
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(10,186,181,0.08);">⚡</div>
+      <div>
+        <h2>Next-Gen IT Decision-Makers (Under 40)</h2>
+        <div class="study-tag">Emerging Buyer Preference Architecture · n=338 · Ages 28–40</div>
+      </div>
+    </div>
+    <p class="study-intro">Younger infrastructure decision-makers — the directors and senior architects who increasingly own vendor selection — engaged in mobile-first conversational interviews. This cohort evaluates vendors fundamentally differently than their predecessors: they trust peer networks over sales reps, prioritize API-first documentation, and penalize vendors for poor digital experiences. Completion rate was 3× traditional B2B surveys.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--teal);">91%</div><div class="lbl">Completion Rate</div></div>
+      <div class="kpi"><div class="val" style="color:var(--violet);">19.2 min</div><div class="lbl">Avg. Engagement</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">73%</div><div class="lbl">Research Online First</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-red);">58%</div><div class="lbl">Peer-Influenced</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Vendor Discovery Channels — Under 40 Buyers</div>
+        <div class="chart-wrap"><canvas id="c4_discovery"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Evaluation Criteria Resonance — Generational Gap</div>
+        <div class="chart-wrap"><canvas id="c4_criteria"></canvas></div>
+      </div>
+    </div>
+
+    <div class="data-grid g2" style="margin-top:24px;">
+      <div class="card">
+        <div class="card-label">Vendor Affinity Index — Under 40 IT Leaders (Hyve vs. Competitors)</div>
+        <div class="bar-list" style="margin-top:0;">
+          <div class="bar-item"><span class="bar-label">NVIDIA DGX</span><div class="bar-track"><div class="bar-fill" style="width:87%;background:var(--teal);">87</div></div></div>
+          <div class="bar-item"><span class="bar-label">Supermicro</span><div class="bar-track"><div class="bar-fill" style="width:74%;background:var(--teal);">74</div></div></div>
+          <div class="bar-item"><span class="bar-label">Dell PowerEdge</span><div class="bar-track"><div class="bar-fill" style="width:69%;background:var(--mars-blue);">69</div></div></div>
+          <div class="bar-item"><span class="bar-label">HPE ProLiant</span><div class="bar-track"><div class="bar-fill" style="width:61%;background:var(--mars-blue);">61</div></div></div>
+          <div class="bar-item"><span class="bar-label">Hyve Solutions</span><div class="bar-track"><div class="bar-fill" style="width:43%;background:var(--gold);">43</div></div></div>
+          <div class="bar-item"><span class="bar-label">Lenovo ThinkSystem</span><div class="bar-track"><div class="bar-fill" style="width:38%;background:var(--text2);">38</div></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">What Under-40 Buyers Say About Hyve</div>
+        <div class="seg-row" style="margin-top:0;margin-bottom:16px;">
+          <span class="seg-tag">Hyperscaler-grade</span>
+          <span class="seg-tag">Custom engineering</span>
+          <span class="seg-tag">Fast turnaround</span>
+          <span class="seg-tag" style="background:rgba(200,16,46,0.08);color:var(--mars-red);border-color:rgba(200,16,46,0.15);">Never heard of them</span>
+          <span class="seg-tag" style="background:rgba(200,16,46,0.08);color:var(--mars-red);border-color:rgba(200,16,46,0.15);">No self-serve docs</span>
+        </div>
+        <div class="verbatim" style="margin-bottom:10px;">"I literally build my shortlist from Reddit threads, YouTube teardowns, and Serve The Home reviews. If you're not in those places, you don't exist to me."<div class="v-meta">— Senior Architect, 33, SaaS Company</div></div>
+        <div class="verbatim">"Hyve's website feels like it was designed for a sales meeting, not for me. I want spec sheets, reference architectures, and a configurator — not a 'contact us' form."<div class="v-meta">— Director of Platform Eng., 36, Fintech</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     STUDY 5: LIQUID COOLING & AI RACK READINESS
+     ═══════════════════════════════════════════════════ -->
+<section class="study-section" style="background:var(--surface);">
+  <div class="container">
+    <div class="study-header">
+      <div class="study-icon" style="background:rgba(124,92,252,0.08);">🌊</div>
+      <div>
+        <h2>Liquid Cooling Adoption & AI Rack Readiness</h2>
+        <div class="study-tag">Category-Specific Deep Dive · n=406 · 4 Buyer Archetypes Identified</div>
+      </div>
+    </div>
+    <p class="study-intro">Infrastructure decision-makers engaged in 20+ minute conversations about their liquid cooling evaluation process, AI rack deployment timelines, and unmet needs in the design-through-deployment journey. Response lengths were 1.8× longer than our B2B technology benchmark — this is a topic where buyers have strong, frustrated opinions. Four distinct buyer archetypes emerged with fundamentally different needs and vendor evaluation criteria.</p>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="val" style="color:var(--violet);">4</div><div class="lbl">Buyer Archetypes</div></div>
+      <div class="kpi"><div class="val" style="color:var(--teal);">21 min</div><div class="lbl">Avg. Conversation</div></div>
+      <div class="kpi"><div class="val" style="color:var(--gold);">67%</div><div class="lbl">Planning Liquid Cooling</div></div>
+      <div class="kpi"><div class="val" style="color:var(--mars-red);">82%</div><div class="lbl">Frustrated w/ Current Options</div></div>
+    </div>
+
+    <div class="data-grid g2">
+      <div class="card">
+        <div class="card-label">Vendor Trust Hierarchy — AI Infrastructure / Liquid Cooling</div>
+        <div class="chart-wrap"><canvas id="c5_trust"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Buyer Archetypes</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:rgba(124,92,252,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--violet);margin-bottom:4px;">🔬 Performance Maximizers (31%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Hyperscaler-adjacent. Need highest GPU density, custom firmware, direct-to-chip liquid cooling. Will co-engineer. Hyve's sweet spot — but awareness is low.</p>
+          </div>
+          <div style="background:rgba(10,186,181,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--teal);margin-bottom:4px;">🛡️ Risk-Averse Enterprise (28%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Need proven, supported, warrantied solutions. Default to Dell/HPE. Open to alternatives if backed by credible reference customers and SLAs. TD SYNNEX parentage matters here.</p>
+          </div>
+          <div style="background:rgba(245,166,35,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:4px;">💰 TCO Optimizers (24%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Obsessed with $/GPU-hour and PUE. Want transparent BOM pricing, no sales markup games. Evaluate 6+ vendors per deal. Most price-sensitive but highest volume potential.</p>
+          </div>
+          <div style="background:rgba(200,16,46,0.06);border-radius:10px;padding:14px 16px;">
+            <div style="font-size:13px;font-weight:700;color:var(--mars-red);margin-bottom:4px;">🚀 Speed-First Deployers (17%)</div>
+            <p style="font-size:12px;line-height:1.5;color:var(--text2);">Startup-to-scaleup AI companies. Will sacrifice customization for speed. Need pre-configured, in-stock AI clusters. First vendor to quote wins 60% of the time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Need State Gap Chart -->
+    <div class="card" style="margin-top:24px;">
+      <div class="card-label">Need-State Gap Analysis — Importance vs. Current Satisfaction</div>
+      <div class="chart-wrap"><canvas id="c5_needs"></canvas></div>
+    </div>
+
+    <div class="verbatim-grid">
+      <div class="verbatim">"We're deploying 2,000 NVIDIA H100 GPUs across 250 nodes and nobody — not Dell, not HPE — can give me a liquid-cooled rack solution that's truly integrated. Everyone's stitching it together and calling it a product."<div class="v-meta">— VP Infrastructure, AI Startup (Series D), Performance Maximizer</div></div>
+      <div class="verbatim">"I need three reference customers I can call who've deployed Hyve's liquid-cooled racks in production for 6+ months. Without that, my CFO won't sign off — period."<div class="v-meta">— IT Director, Insurance Company, Risk-Averse Enterprise</div></div>
+      <div class="verbatim">"Hyve's H.U.G.S. on-site support program is exactly what I need for our edge rollout across 38 colocation sites. I just didn't know it existed until this conversation."<div class="v-meta">— Director of Edge Infra, Telco, Speed-First Deployer</div></div>
+      <div class="verbatim">"Give me a transparent BOM, show me your actual lead times on NVIDIA GB200s, and don't play the 'let me check with my manager' pricing game. That's all I want."<div class="v-meta">— Cloud Architect, Mid-Market SaaS, TCO Optimizer</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ADVANTAGE ═══ -->
+<section class="adv-section">
+  <div class="container">
+    <div class="s-label" style="color:var(--teal);">The Gather Advantage</div>
+    <div class="s-title">Why this is different</div>
+    <p class="s-desc">Traditional research forces a trade-off: qualitative depth or quantitative scale. Gather eliminates that trade-off.</p>
+    <div class="adv-grid">
+      <div class="adv-card"><div class="adv-n">7 days</div><h4>Speed to Insight</h4><p>From kick-off to production-ready report. No 6-week timelines.</p></div>
+      <div class="adv-card"><div class="adv-n">10×</div><h4>Signal Density</h4><p>15–20 min adaptive dialogue per respondent. Qual depth at quant scale.</p></div>
+      <div class="adv-card"><div class="adv-n">n=300+</div><h4>Stat Confidence</h4><p>Segment-level findings with quantified theme frequencies.</p></div>
+      <div class="adv-card"><div class="adv-n">AI</div><h4>Adaptive Moderation</h4><p>Every follow-up is tailored. No two conversations are the same.</p></div>
+      <div class="adv-card"><div class="adv-n">📱</div><h4>Mobile-Native</h4><p>2–3× completion rates. Respondents engage on their own time.</p></div>
+      <div class="adv-card"><div class="adv-n">📊</div><h4>Ready to Present</h4><p>Interactive dashboards. No reformatting. Walk straight into the boardroom.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta">
+  <div class="container">
+    <div class="s-label">Next Steps</div>
+    <div class="s-title">Let's scope a pilot study for Hyve Solutions</div>
+    <p class="s-desc">We recommend starting with the brand perception & competitive positioning study — it's the fastest path to actionable PMM insights across your full buyer journey.</p>
+    <a href="mailto:jay@gatherhq.com" class="cta-btn">Let's Talk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <p style="font-size:13px;color:var(--text2);margin-top:16px;">Your contact: Jay Flaherty · <a href="mailto:jay@gatherhq.com" style="color:var(--teal);">jay@gatherhq.com</a></p>
+  </div>
+</section>
+
+<script>
+// ═══ CHART.JS DEFAULTS ═══
+Chart.defaults.font.family = "'DM Sans', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#556377';
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+Chart.defaults.plugins.legend.labels.pointStyleWidth = 8;
+Chart.defaults.plugins.legend.labels.padding = 16;
+Chart.defaults.elements.bar.borderRadius = 4;
+
+const COLORS = {
+  blue:'#003DA5', red:'#C8102E', teal:'#0ABAB5', gold:'#F5A623',
+  coral:'#FF6B6B', violet:'#7C5CFC', deep:'#0A1E33', text2:'#556377'
+};
+
+// ═══ STUDY 1: CONCEPT TESTING ═══
+new Chart(document.getElementById('c1_concept'), {
+  type: 'bar',
+  data: {
+    labels: ['Concept A\n"Speed to Deploy"', 'Concept B\n"TCO Advantage"', 'Concept C\n"Co-Engineering"', 'Concept D\n"Supply Chain"'],
+    datasets: [
+      {label:'Appeal', data:[63,58,76,71], backgroundColor:COLORS.blue},
+      {label:'Differentiation', data:[42,51,73,68], backgroundColor:COLORS.teal},
+      {label:'Credibility', data:[56,64,69,74], backgroundColor:COLORS.gold},
+      {label:'Shortlist Intent', data:[48,53,72,66], backgroundColor:COLORS.coral},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'}},x:{ticks:{font:{size:11}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c1_intent'), {
+  type: 'bar',
+  data: {
+    labels: ['Definitely shortlist','Probably shortlist','Might consider','Probably not','Definitely not'],
+    datasets: [
+      {label:'Co-Engineering (C)', data:[29,43,17,8,3], backgroundColor:COLORS.blue},
+      {label:'Supply Chain (D)', data:[22,41,21,11,5], backgroundColor:COLORS.teal},
+      {label:'Speed to Deploy (A)', data:[14,34,28,17,7], backgroundColor:COLORS.gold},
+    ]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{stacked:false,ticks:{callback:v=>v+'%'}},y:{}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 2: BRAND SENTIMENT ═══
+// Perceptual Map dots
+const brands = [
+  {name:"Hyve Solutions", x:68, y:42, size:38, color:COLORS.teal},
+  {name:"Dell PowerEdge", x:38, y:28, size:44, color:COLORS.blue},
+  {name:"HPE ProLiant", x:42, y:32, size:40, color:COLORS.blue},
+  {name:"Supermicro", x:62, y:48, size:42, color:COLORS.gold},
+  {name:"NVIDIA DGX", x:52, y:18, size:36, color:COLORS.deep},
+  {name:"Lenovo", x:35, y:42, size:30, color:COLORS.text2},
+  {name:"Wiwynn", x:72, y:58, size:28, color:COLORS.coral},
+  {name:"QCT", x:65, y:62, size:26, color:COLORS.violet},
+];
+const map = document.getElementById('percMap');
+brands.forEach(b => {
+  const dot = document.createElement('div');
+  dot.className = 'pm-dot';
+  dot.style.cssText = `width:${b.size}px;height:${b.size}px;background:${b.color};left:calc(${b.x}% - ${b.size/2}px);top:calc(${b.y}% - ${b.size/2}px);`;
+  dot.innerHTML = `<span class="pm-dot-label">${b.name}</span>`;
+  map.appendChild(dot);
+});
+
+new Chart(document.getElementById('c2_radar'), {
+  type: 'radar',
+  data: {
+    labels: ['Customization', 'Speed', 'Trust', 'Innovation', 'Support', 'TCO Value'],
+    datasets: [
+      {label:"Hyve Solutions", data:[86,79,62,78,58,74], borderColor:COLORS.teal, backgroundColor:'rgba(10,186,181,0.08)', pointBackgroundColor:COLORS.teal},
+      {label:"Dell Technologies", data:[48,52,88,62,84,56], borderColor:COLORS.blue, backgroundColor:'rgba(0,61,165,0.08)', pointBackgroundColor:COLORS.blue},
+      {label:"Supermicro", data:[76,71,54,82,51,78], borderColor:COLORS.gold, backgroundColor:'rgba(245,166,35,0.08)', pointBackgroundColor:COLORS.gold},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{r:{beginAtZero:true,max:100,ticks:{display:false},grid:{color:'rgba(0,0,0,0.05)'},pointLabels:{font:{size:11,weight:'600'}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('c2_trend'), {
+  type: 'line',
+  data: {
+    labels: ['Q1 2025','Q2 2025','Q3 2025','Q4 2025','Q1 2026'],
+    datasets: [
+      {label:"Hyve Solutions", data:[100,104,109,115,122], borderColor:COLORS.teal, backgroundColor:COLORS.teal, tension:0.3, pointRadius:4},
+      {label:"Dell Technologies", data:[100,101,100,99,98], borderColor:COLORS.blue, backgroundColor:COLORS.blue, tension:0.3, pointRadius:4},
+      {label:"Supermicro", data:[100,96,91,88,92], borderColor:COLORS.gold, backgroundColor:COLORS.gold, tension:0.3, pointRadius:4},
+      {label:"HPE", data:[100,99,97,96,94], borderColor:COLORS.coral, backgroundColor:COLORS.coral, tension:0.3, pointRadius:4},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{min:82,max:130,ticks:{callback:v=>v}},x:{}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 3: PROCUREMENT HEATMAP ═══
+const heatData = {
+  rows: ['AI cluster buildout','Data center refresh','Liquid cooling migration','Edge / telco rollout','GPU capacity crunch','Compliance mandate','M&A integration','Cost reduction initiative'],
+  cols: ['Hyperscaler','Enterprise','Mid-Market','AI Startup','Telco','Gov/Public'],
+  vals: [
+    [92,68,42,88,35,28],
+    [45,82,74,22,58,71],
+    [78,48,24,62,42,18],
+    [32,38,28,15,86,44],
+    [88,72,56,94,48,32],
+    [28,62,48,18,72,88],
+    [22,56,68,42,34,52],
+    [38,74,82,28,62,68],
+  ]
+};
+const ht = document.getElementById('heatmap');
+let thead = '<tr><th></th>';
+heatData.cols.forEach(c => thead += `<th>${c}</th>`);
+thead += '</tr>';
+let tbody = '';
+heatData.rows.forEach((r,i) => {
+  tbody += `<tr><td>${r}</td>`;
+  heatData.vals[i].forEach(v => {
+    const alpha = Math.max(0.15, v/100);
+    const bg = v > 65 ? `rgba(200,16,46,${alpha})` : v > 40 ? `rgba(245,166,35,${alpha})` : `rgba(10,186,181,${alpha})`;
+    tbody += `<td style="background:${bg};">${v}</td>`;
+  });
+  tbody += '</tr>';
+});
+ht.innerHTML = thead + tbody;
+
+new Chart(document.getElementById('c3_triggers'), {
+  type: 'bar',
+  data: {
+    labels: ['GPU capacity\ncrunch','AI cluster\nbuildout','Data center\nrefresh','Cost reduction\ninitiative','Liquid cooling\nmigration','Compliance\nmandate','Edge/telco\nrollout','M&A\nintegration'],
+    datasets: [{
+      data: [84,79,73,68,62,56,48,41],
+      backgroundColor: [COLORS.blue, COLORS.red, COLORS.teal, COLORS.violet, COLORS.gold, COLORS.coral, '#8B9DAF', '#8B9DAF'],
+    }]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{beginAtZero:true,ticks:{callback:v=>v+'%'}},y:{ticks:{font:{size:11}}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+// ═══ STUDY 4: NEXT-GEN BUYERS ═══
+new Chart(document.getElementById('c4_discovery'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Peer/community (Reddit, Discord)','Serve The Home / tech reviews','Google / organic search','Vendor website direct','Trade events (GTC, OCP)','Sales outreach','LinkedIn/social'],
+    datasets: [{
+      data: [27,21,18,13,11,6,4],
+      backgroundColor: [COLORS.deep, COLORS.coral, COLORS.teal, COLORS.gold, COLORS.red, COLORS.violet, '#ccc'],
+      borderWidth: 2, borderColor: '#fff',
+    }]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    cutout:'55%',
+    plugins:{legend:{position:'bottom',labels:{font:{size:11}}}}
+  }
+});
+
+new Chart(document.getElementById('c4_criteria'), {
+  type: 'bar',
+  data: {
+    labels: ['Technical docs\nquality','Lead time\ntransparency','Customization\ndepth','Peer\nreferences','Price\ntransparency','Brand\nreputation','Sales rep\nrelationship'],
+    datasets: [
+      {label:'Under 40 Importance', data:[89,84,81,78,76,42,31], backgroundColor:COLORS.teal},
+      {label:'Over 50 Importance', data:[54,61,58,52,68,86,82], backgroundColor:COLORS.blue},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{y:{beginAtZero:true,max:100},x:{ticks:{font:{size:10}}}},
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+// ═══ STUDY 5: LIQUID COOLING & AI RACK ═══
+new Chart(document.getElementById('c5_trust'), {
+  type: 'bar',
+  data: {
+    labels: ["NVIDIA DGX","Dell Technologies","Supermicro","HPE","Hyve Solutions","Wiwynn","QCT","Lenovo"],
+    datasets: [{
+      label:'Trust Index',
+      data: [86,78,72,69,63,54,51,48],
+      backgroundColor: [COLORS.deep, COLORS.text2, COLORS.text2, COLORS.text2, COLORS.teal, COLORS.text2, COLORS.text2, COLORS.text2],
+    }]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{x:{beginAtZero:true,max:100},y:{ticks:{font:{size:11}}}},
+    plugins:{legend:{display:false}}
+  }
+});
+
+new Chart(document.getElementById('c5_needs'), {
+  type: 'scatter',
+  data: {
+    datasets: [
+      {label:'Integrated liquid cooling solution', data:[{x:93,y:28}], backgroundColor:COLORS.red, pointRadius:14},
+      {label:'Guaranteed GPU allocation timeline', data:[{x:89,y:32}], backgroundColor:COLORS.gold, pointRadius:13},
+      {label:'Single-vendor design-to-deploy', data:[{x:86,y:24}], backgroundColor:COLORS.teal, pointRadius:12},
+      {label:'Transparent BOM pricing', data:[{x:82,y:36}], backgroundColor:COLORS.violet, pointRadius:11},
+      {label:'On-site deployment support', data:[{x:76,y:44}], backgroundColor:COLORS.blue, pointRadius:11},
+      {label:'Pre-validated reference architectures', data:[{x:74,y:41}], backgroundColor:COLORS.coral, pointRadius:10},
+      {label:'Sustainability / PUE reporting', data:[{x:58,y:22}], backgroundColor:'#8B9DAF', pointRadius:9},
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{
+      x:{title:{display:true,text:'Importance to Buyer →',font:{weight:'600'}},min:45,max:100},
+      y:{title:{display:true,text:'Current Satisfaction →',font:{weight:'600'}},min:10,max:55}
+    },
+    plugins:{
+      legend:{position:'bottom',labels:{font:{size:10},padding:10}},
+      tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: Importance ${ctx.parsed.x}, Satisfaction ${ctx.parsed.y}`}}
+    }
+  }
+});
+</script>
+</body>
+</html>
